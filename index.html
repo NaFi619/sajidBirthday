@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Brother Sajid Nur</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Outfit"', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: '#d4af37',
+                        goldlight: '#f9eeb8',
+                        deep: '#050505',
+                        charcoal: '#0a0a0a'
+                    },
+                    backgroundImage: {
+                        'vignette': 'radial-gradient(circle, transparent 20%, #050505 130%)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Grain Overlay */
+        .noise-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hide Scrollbar but keep functionality */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-gold selection:text-black">
+
+    <audio id="bgMusic" loop>
+        <source src="resources/One Direction - History (Official Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-2">
+        <span id="musicLabel" class="text-xs text-gold/60 uppercase tracking-widest bg-black/50 px-2 py-1 rounded backdrop-blur-sm animate-pulse">Click to Play Music</span>
+        <button id="musicBtn" onclick="toggleMusic()" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-gold hover:bg-gold hover:text-black transition-all duration-500 shadow-2xl group border border-gold/20">
+            <i class="fas fa-play ml-1 text-xl group-hover:scale-110 transition-transform"></i>
+        </button>
+    </div>
+
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-900/20 rounded-full blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-gold/10 rounded-full blur-[120px] animate-pulse" style="animation-duration: 8s;"></div>
+    </div>
+    <div class="noise-bg"></div>
+
+    <nav class="fixed w-full z-40 top-0 left-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center glass-nav rounded-b-2xl">
+            <span class="font-serif font-bold text-xl tracking-tighter text-white">SAJID<span class="text-gold italic">NUR</span></span>
+            <button onclick="fireConfetti()" class="bg-gold/10 hover:bg-gold hover:text-black border border-gold/40 text-gold text-xs px-4 py-2 rounded-full transition-all duration-300 font-medium uppercase tracking-widest">
+                🎉 Celebrate
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-4 z-10 overflow-hidden text-center">
+        
+        <div class="relative w-64 h-64 md:w-80 md:h-80 mb-10 group opacity-0 hero-anim">
+            <div class="absolute inset-0 border border-gold/20 rounded-full scale-110 animate-[spin-slow_20s_linear_infinite]"></div>
+            <div class="absolute inset-0 border border-purple-500/20 rounded-full scale-125 animate-[spin-slow_15s_linear_infinite_reverse]"></div>
+            
+            <div class="w-full h-full rounded-full overflow-hidden border-4 border-gold/10 relative z-10 shadow-2xl shadow-gold/10 animate-float">
+                <img src="resources/ChatGPT Image Jan 17, 2026, 10_53_59 PM.png" 
+                     alt="Sajid Nur" 
+                     class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+            </div>
+        </div>
+
+        <div class="space-y-2 opacity-0 hero-anim">
+            <p class="text-gold/80 tracking-[0.4em] text-xs md:text-sm uppercase">The Birthday Boy</p>
+            <h1 class="font-serif text-5xl md:text-8xl text-white leading-tight">
+                Sajid <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-200 italic">Nur</span>
+            </h1>
+        </div>
+
+        <p class="mt-6 text-white/50 text-lg md:text-xl max-w-lg font-light opacity-0 hero-anim">
+            Another year of greatness. Another year of making the world a brighter place.
+        </p>
+
+        <div class="absolute bottom-10 animate-bounce opacity-50">
+            <i class="fas fa-chevron-down text-white"></i>
+        </div>
+    </section>
+
+    <section class="relative py-24 px-6 md:px-12 max-w-3xl mx-auto z-10">
+        <div class="glass-card p-8 md:p-12 rounded-2xl relative overflow-hidden text-left border-l-4 border-l-gold">
+            <div class="absolute top-0 right-0 p-8 opacity-10">
+                <i class="fas fa-quote-right text-6xl text-gold"></i>
+            </div>
+            
+            <div class="space-y-8">
+                <h2 class="font-serif text-3xl text-white mb-6 reveal-text">To My Brother,</h2>
+                
+                <div class="text-lg md:text-xl leading-relaxed text-gray-300 space-y-6 font-light">
+                    <p class="reveal-text">
+                        They say you don't get to choose your family, but if I could, I'd choose you every single time. Watching you grow has been one of the best parts of my life.
+                    </p>
+                    <p class="reveal-text">
+                        You are kind, you are strong, and you have a heart of gold. Thank you for the memories, the laughter, and even the arguments that made us closer.
+                    </p>
+                    <p class="reveal-text">
+                        I hope this year brings you as much joy as you bring to everyone around you. Keep chasing your dreams, Sajid.
+                    </p>
+                </div>
+
+                <div class="pt-8 reveal-text">
+                    <p class="font-serif text-gold text-2xl italic">With love,</p>
+                    <p class="text-sm text-gray-500 mt-1 uppercase tracking-widest">Your Brother Nafiul</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-20 px-4 z-10">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-6xl text-white text-glow mb-4">Memory Lane</h2>
+            <div class="h-1 w-24 bg-gold mx-auto rounded-full"></div>
+        </div>
+
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-6 max-w-6xl mx-auto space-y-6">
+            
+            <div class="break-inside-avoid relative group rounded-xl overflow-hidden cursor-pointer photo-card opacity-0 translate-y-10">
+                <img src="resources/Screenshot From 2026-02-14 16-05-34.png" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Memory">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <p class="font-serif text-gold italic text-lg">Childhood Days</p>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid relative group rounded-xl overflow-hidden cursor-pointer photo-card opacity-0 translate-y-10">
+                <img src="resources/54256520_126377841819081_6384842165406662656_n.jpeg" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Memory">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <p class="font-serif text-gold italic text-lg">That Smile</p>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid p-8 bg-gold/5 border border-gold/20 rounded-xl text-center flex flex-col justify-center items-center min-h-[200px] photo-card opacity-0 translate-y-10">
+                <p class="font-serif text-xl text-white/90 italic">"Brothers are what best friends can never be."</p>
+            </div>
+
+             <div class="break-inside-avoid relative group rounded-xl overflow-hidden cursor-pointer photo-card opacity-0 translate-y-10">
+                <img src="resources/edited_highres_1.jpg" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Memory">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <p class="font-serif text-gold italic text-lg">Family</p>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid relative group rounded-xl overflow-hidden cursor-pointer photo-card opacity-0 translate-y-10">
+                <img src="resources/Screenshot From 2026-02-14 16-06-11.png" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Memory">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <p class="font-serif text-gold italic text-lg">Family</p>
+                </div>
+            </div>
+
+            <div class="break-inside-avoid relative group rounded-xl overflow-hidden cursor-pointer photo-card opacity-0 translate-y-10">
+                <img src="resources/Screenshot From 2026-02-14 16-24-54.png" class="w-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Memory">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <p class="font-serif text-gold italic text-lg">Adventures</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-white/30 text-sm relative z-10 bg-black">
+        <p>Created with ❤️ for Sajid Nur</p>
+        <p class="mt-2 text-xs">© 2024</p>
+    </footer>
+
+    <script>
+        // --- MUSIC PLAYER LOGIC ---
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+        const label = document.getElementById('musicLabel');
+        const icon = btn.querySelector('i');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+                btn.classList.remove('border-gold');
+                btn.classList.add('border-gold/20');
+            } else {
+                audio.volume = 0.5; // Set gentle volume
+                audio.play().then(() => {
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                    label.style.opacity = '0'; // Hide "Click to play" text once played
+                    btn.classList.add('border-gold');
+                    // Add rotation effect
+                    gsap.to(btn, {rotation: 360, duration: 10, repeat: -1, ease: "linear"});
+                }).catch(e => console.log("Audio play failed interaction needed"));
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- GSAP ANIMATIONS ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Load Animation
+        const tl = gsap.timeline();
+        tl.to(".hero-anim", {
+            y: 0,
+            opacity: 1,
+            duration: 1.5,
+            stagger: 0.3,
+            ease: "power3.out"
+        });
+
+        // 2. Letter Reveal (Line by Line)
+        const reveals = document.querySelectorAll(".reveal-text");
+        reveals.forEach((text) => {
+            gsap.fromTo(text, 
+                { y: 50, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: text,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    ease: "power2.out"
+                }
+            );
+        });
+
+        // 3. Gallery Stagger
+        const photos = document.querySelectorAll(".photo-card");
+        photos.forEach((photo, i) => {
+            gsap.to(photo, {
+                scrollTrigger: {
+                    trigger: photo,
+                    start: "top 90%",
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                delay: (i % 3) * 0.1, // Stagger based on index
+                ease: "power3.out"
+            });
+        });
+
+        // --- CONFETTI LOGIC ---
+        function fireConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            var random = function(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                
+                // Gold and White Confetti
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    colors: ['#d4af37', '#ffffff', '#f9eeb8'],
+                    origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } 
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    colors: ['#d4af37', '#ffffff', '#f9eeb8'],
+                    origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } 
+                }));
+            }, 250);
+        }
+
+        // Auto fire confetti on load
+        window.addEventListener('load', () => {
+            setTimeout(fireConfetti, 1500);
+        });
+    </script>
+</body>
+</html>
